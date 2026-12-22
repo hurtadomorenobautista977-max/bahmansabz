@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07583e">
 <meta name="description" content="دو بلیت رایگان سینما برای پدر و یکی از فرزندان؛ چهارشنبه ۲ دی‌ماه ۱۴۰۵، ساعت ۱۱ صبح، در سینماهای بهمن سبز سراسر کشور.">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 @font-face{font-family:Doran;src:url('father-day-assets/doran-bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Doran;src:url('father-day-assets/doran-extra-bold.woff2') format('woff2');font-weight:800 900;font-display:swap}
 :root{color-scheme:light;--green:#006543;--deep:#064932;--paper:#fffaf0;--gold:#ab761f;--red:#9f2631;--ink:#29352d;--muted:#5e6256}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1e7d4;background-image:radial-gradient(ellipse at 10% 12%,#fff9e9 0,transparent 58%),radial-gradient(ellipse at 90% 60%,#edd5b3 0,transparent 62%);color:var(--ink);font-family:Doran,Tahoma,sans-serif;font-size:16px;line-height:2;min-height:100vh}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:#f1e7d4;background-image:radial-gradient(ellipse at 10% 12%,#fff9e9 0,transparent 58%),radial-gradient(ellipse at 90% 60%,#edd5b3 0,transparent 62%);color:var(--ink);font-family:Doran,Tahoma,sans-serif;font-size:16px;line-height:2;min-height:100vh}
 main{width:min(700px,calc(100% - 32px));margin:28px auto}
 .postcard{position:relative;background:var(--paper);border:1px solid #d5bd90;border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #49310e22,0 5px 16px #49310e12;display:flex;flex-direction:column;align-items:stretch}
 .cover{width:100%;background:#eddec0;display:flex;justify-content:center;padding:18px;border-bottom:1px solid #dbcaab}
@@ -49,8 +49,31 @@ dt{font-weight:700;color:var(--deep);font-size:14px}dd{margin:0;line-height:1.8}
 .closing h2{color:#763494;margin-bottom:8px}
 footer{color:#6b604c;text-align:center;margin:20px 0;font-size:14px}
 
-@media(max-width:760px){main{width:min(100% - 24px,590px);margin:16px auto 24px}.postcard{display:flex;flex-direction:column;border-radius:14px}.cover{width:100%;padding:12px;border:0;border-bottom:1px solid #dbcaab}.cover img{border-radius:8px}.details{padding:25px 20px;width:100%}h1{font-size:34px}.kicker{font-size:13px}.lead{font-size:16px}.ticket{padding:18px 22px}.ticket .offer{font-size:24px}.when strong{font-size:18px}h2{font-size:19px}footer{margin:14px 0}}
-@media(max-width:360px){h1{font-size:28px}.details{padding:21px 16px}.when strong{font-size:16px}.ticket{padding:16px}}
+/* Full-width postcard on phones, including Chrome's desktop-site viewport. */
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  body{font-size:clamp(16px,3.65vw,34px);line-height:1.9}
+  main{width:calc(100% - 3vw);max-width:none;margin:clamp(6px,1.5vw,16px) auto 20px}
+  .postcard{border-radius:clamp(12px,2.4vw,22px)}
+  .cover{width:100%;padding:clamp(6px,1.2vw,12px)}
+  .cover img{width:100%;height:auto;border-radius:clamp(8px,1.8vw,14px)}
+  .details{padding:clamp(16px,4vw,35px);width:100%}
+  h1{font-size:1.95em;line-height:1.45;margin-bottom:.3em}
+  h2{font-size:1.25em;line-height:1.6;margin-bottom:.65em}
+  .kicker{font-size:.84em;margin-bottom:.8em}
+  .kicker:before{width:1.7em}
+  .lead{font-size:1em;margin-bottom:1.1em}
+  .ticket{padding:1em .9em;margin:1.1em 0; border-radius:.6em}
+  .ticket .offer{font-size:1.4em}
+  .ticket .who,.when small{font-size:.82em}
+  .when strong{font-size:1.08em}
+  .ticket .when{gap:.5em;padding-top:.7em}
+  dt{font-size:.88em}
+  dl div{grid-template-columns: minmax(5em, 6em) minmax(0,1fr);gap:.5em;padding:.6em 0}
+  dd{overflow-wrap:break-word}
+  .notice{font-size:.95em;padding:.85em;margin:1.25em 0}
+  footer{font-size:.85em;margin:1em 0}
+}
+@media(max-width:360px){h1{font-size:1.8em}.details{padding:14px}.ticket .offer{font-size:1.3em}.when strong{font-size:1em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
