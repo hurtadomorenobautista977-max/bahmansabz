@@ -20,11 +20,11 @@
 @font-face{font-family:Doran;src:url('father-day-assets/doran-extra-bold.woff2') format('woff2');font-weight:800 900;font-display:swap}
 :root{color-scheme:light;--green:#006543;--deep:#064932;--paper:#fffaf0;--gold:#ab761f;--red:#9f2631;--ink:#29352d;--muted:#5e6256}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1e7d4;background-image:radial-gradient(ellipse at 10% 12%,#fff9e9 0,transparent 58%),radial-gradient(ellipse at 90% 60%,#edd5b3 0,transparent 62%);color:var(--ink);font-family:Doran,Tahoma,sans-serif;font-size:16px;line-height:2;min-height:100vh}
-main{width:min(1120px,calc(100% - 48px));margin:46px auto}
-.postcard{position:relative;background:var(--paper);border:1px solid #d5bd90;border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #49310e22,0 5px 16px #49310e12;display:grid;grid-template-columns:1.04fr .96fr;align-items:start}
-.cover{grid-column:2;grid-row:1;align-self:stretch;background:#eddec0;position:relative;display:flex;align-items:flex-start;justify-content:center;padding:24px;border-right:1px solid #dbcaab}
+main{width:min(700px,calc(100% - 32px));margin:28px auto}
+.postcard{position:relative;background:var(--paper);border:1px solid #d5bd90;border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #49310e22,0 5px 16px #49310e12;display:flex;flex-direction:column;align-items:stretch}
+.cover{width:100%;background:#eddec0;display:flex;justify-content:center;padding:18px;border-bottom:1px solid #dbcaab}
 .cover img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px #49310e27}
-.details{grid-column:1;grid-row:1;padding:clamp(24px,4vw,48px)}
+.details{width:100%;padding:clamp(24px,5vw,46px)}
 .kicker{margin:0 0 15px;color:var(--green);font-weight:700;font-size:14px;display:flex;gap:12px;align-items:center}
 .kicker:before{content:'';display:block;width:28px;height:2px;background:var(--gold)}
 h1{font-size:clamp(30px,3.8vw,47px);line-height:1.5;color:var(--deep);margin:0 0 6px;font-weight:900;letter-spacing:-.025em}
@@ -47,15 +47,10 @@ dt{font-weight:700;color:var(--deep);font-size:14px}dd{margin:0;line-height:1.8}
 .notice strong{color:var(--red)}
 .closing{border-top:1px solid #d5bd90;padding-top:21px;margin-top:27px}
 .closing h2{color:#763494;margin-bottom:8px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font:700 14px/1.7 Doran,Tahoma,sans-serif;color:#fff;background:var(--green)}
-button:focus-visible{outline:3px solid #aa761e;outline-offset:3px}button:hover{background:#054b34}
-button span{display:inline-block;margin-left:6px;vertical-align:middle}
-#share-result{font-size:14px;color:var(--deep);min-height:1.7em;margin:8px 0 0}
 footer{color:#6b604c;text-align:center;margin:20px 0;font-size:14px}
-@media(min-width:1000px){.cover{position:sticky;top:0;align-self:start}}
+
 @media(max-width:760px){main{width:min(100% - 24px,590px);margin:16px auto 24px}.postcard{display:flex;flex-direction:column;border-radius:14px}.cover{width:100%;padding:12px;border:0;border-bottom:1px solid #dbcaab}.cover img{border-radius:8px}.details{padding:25px 20px;width:100%}h1{font-size:34px}.kicker{font-size:13px}.lead{font-size:16px}.ticket{padding:18px 22px}.ticket .offer{font-size:24px}.when strong{font-size:18px}h2{font-size:19px}footer{margin:14px 0}}
-@media(max-width:360px){h1{font-size:28px}.details{padding:21px 16px}.when strong{font-size:16px}.ticket{padding:16px}.actions button{width:100%}}
+@media(max-width:360px){h1{font-size:28px}.details{padding:21px 16px}.when strong{font-size:16px}.ticket{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -86,22 +81,11 @@ footer{color:#6b604c;text-align:center;margin:20px 0;font-size:14px}
 <p>سایر اعضای خانواده نیز در صورت تمایل به حضور در این سانس، می‌توانند بلیت خود را با نرخ نیم‌بها تهیه کنند.</p>
 <div class="notice"><strong>توجه:</strong> امکان استفاده از بلیت رایگان صرفاً از طریق مراجعه حضوری به گیشه فراهم است و بهره‌مندی از طرح تا تکمیل ظرفیت سانس امکان‌پذیر خواهد بود.</div>
 <div class="closing"><h2>این بار، تو پدرت رو مهمون کن!</h2><p>چهارشنبه ۲ دی‌ماه، ساعت ۱۱ صبح؛ منتظر حضور شما در سینماهای بهمن سبز هستیم.</p></div>
-<div class="actions"><button id="share" type="button">ارسال کارت‌پستال</button></div>
-<p id="share-result" role="status" aria-live="polite"></p>
+
 </div>
 </article>
 <footer>مؤسسه فرهنگی سینمایی بهمن سبز</footer>
 </main>
-<script>
-document.getElementById('share').addEventListener('click',async()=>{
- const status=document.getElementById('share-result');
- const url=location.href;
- try{
-  if(navigator.share){await navigator.share({title:document.title,text:'یک قرار سینمایی دونفره به مناسبت روز پدر',url});return;}
-  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(url);status.textContent='لینک کارت‌پستال کپی شد.';return;}
-  status.textContent='برای ارسال کارت‌پستال، آدرس صفحه را از نوار مرورگر کپی کنید.';
- }catch(error){if(error.name!=='AbortError')status.textContent='برای ارسال کارت‌پستال، آدرس صفحه را از نوار مرورگر کپی کنید.';}
-});
-</script>
+
 </body>
 </html>
